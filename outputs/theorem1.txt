@@ -1,0 +1,26 @@
+modes span dimension 15: True
+the eight sectors decouple: True
+M=0 even: True
+M=0 odd: True
+M=1, both copies: True
+M=2, both copies: True
+M=3: True
+det of M=0 even: True
+det of M=1: True
+determinant identity, on the four invariant blocks: True
+values of q at x, y, s1: True
+t0 at s=x: True
+hydrostatic coefficient at s=x: True
+E and T2 thresholds at s=x agree: True
+t1 at s=x: True
+M=1 condition at s=x, times positive factors: -45*(26*x**2 - 15*x*y - 2*y**2)
+M=1 condition at s=x is a positive multiple of 2y^2+15xy-26x^2: True
+Table 1 (x=1):  y/x  Reuss  Theorem 1.1  Hashin-Shtrikman lower  Voigt
+0.5  0.31250  0.32508  0.33065  0.35000
+0.8  0.43478  0.43690  0.43774  0.44000
+1.2  0.55556  0.55746  0.55814  0.56000
+1.5  0.62500  0.63564  0.63889  0.65000
+2.0  0.71429  0.75000  0.75862  0.80000
+3.0  0.83333  0.92857  0.95455  1.10000
+5.0  0.96154  1.16667  1.23171  1.70000
+ALL EXACT CHECKS PASSED

@@ -1,0 +1,15 @@
+trace = -P/(3y(y+2)(a+2y)(2a+y+3)): [True, True]
+limit polynomial and its root: [True, True]
+lower bound in terms of s: [True, True]
+L <= upper bound <= L+1/20000 and <= L+(Voigt-Reuss)/100 for 1<=y<=2: [True, True, True]
+upper bound for a -> infinity:
+ 1/2  0.328887
+ 4/5  0.437075
+ 6/5  0.557482
+ 3/2  0.635682
+   2  0.750000
+   3  0.939313
+   5  1.233099
+y=2: polynomial, value 6a+21 and derivative at 3/4: [True, True, True]
+t0'(1), rho1, rho2, leading terms: [True, True, True, True, True]
+ALL EXACT CHECKS PASSED

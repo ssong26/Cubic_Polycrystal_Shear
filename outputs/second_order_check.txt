@@ -1,0 +1,23 @@
+a=1 y=1.02  (formula-lower)/(x-y)^2 = 3.0e-04   (path-formula)/(x-y)^2 = 9.9e-03
+a=1 y=0.98  (formula-lower)/(x-y)^2 = -3.1e-04   (path-formula)/(x-y)^2 = 1.1e-02
+a=1 y=1.01  (formula-lower)/(x-y)^2 = 1.5e-04   (path-formula)/(x-y)^2 = 1.0e-02
+a=3 y=1.02  (formula-lower)/(x-y)^2 = 2.2e-04   (path-formula)/(x-y)^2 = 1.5e-03
+a=3 y=0.98  (formula-lower)/(x-y)^2 = -2.1e-04   (path-formula)/(x-y)^2 = 1.9e-03
+a=3 y=1.01  (formula-lower)/(x-y)^2 = 1.1e-04   (path-formula)/(x-y)^2 = 1.6e-03
+a=5 y=1.02  (formula-lower)/(x-y)^2 = 2.8e-04   (path-formula)/(x-y)^2 = -2.4e-04
+a=5 y=0.98  (formula-lower)/(x-y)^2 = -7.4e-05   (path-formula)/(x-y)^2 = 2.5e-04
+a=5 y=1.01  (formula-lower)/(x-y)^2 = 1.4e-04   (path-formula)/(x-y)^2 = -1.2e-04
+a=20 y=1.02  (formula-lower)/(x-y)^2 = 2.6e-04   (path-formula)/(x-y)^2 = -2.1e-04
+a=20 y=0.98  (formula-lower)/(x-y)^2 = -8.3e-05   (path-formula)/(x-y)^2 = 2.1e-04
+a=20 y=1.01  (formula-lower)/(x-y)^2 = 1.3e-04   (path-formula)/(x-y)^2 = -1.1e-04
+a=10000 y=1.02  (formula-lower)/(x-y)^2 = 2.5e-04   (path-formula)/(x-y)^2 = -1.9e-04
+a=10000 y=0.98  (formula-lower)/(x-y)^2 = -8.4e-05   (path-formula)/(x-y)^2 = 2.0e-04
+a=10000 y=1.01  (formula-lower)/(x-y)^2 = 1.3e-04   (path-formula)/(x-y)^2 = -9.7e-05
+deeper laminates, gap/(V-R) for depth 1,2,3
+10000.0 1.2 ['2.7e-03', '1.5e-04', '1.5e-04']
+10000.0 1.5 ['9.1e-04', '1.4e-04', '1.4e-04']
+10000.0 1.8 ['1.3e-04', '2.2e-05', '2.2e-05']
+5 1.5 ['2.6e-03', '2.4e-03', '2.4e-03']
+1 1.5 ['1.9e-02', '1.8e-02', '1.7e-02']
+10000.0 0.8 ['1.6e-02', '1.1e-02', '1.0e-02']
+10000.0 2.5 ['2.2e-02', '2.1e-02', '2.1e-02']

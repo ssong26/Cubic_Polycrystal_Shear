@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sym}{sym}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\title{Lower bounds for the shear modulus of isotropic polycrystals of a cubic crystal}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+We study the least effective shear modulus $\mu_{\min}$ of elastically isotropic polycrystals made of one cubic crystal in three dimensions, when nothing is assumed about the arrangement of the grains. Let $a=3\kappa$, $x$ and $y$ be the eigenvalues of the crystal on hydrostatic, diagonal trace-free and off-diagonal strains. We prove an explicit lower bound for all $a,x,y$. If $y>2x$ and $a$ is above an explicit threshold, it reads $\mu_{\min}\ge x(x+4y)/(8x+2y)$ and does not depend on $a$. An explicit layered construction gives an upper bound for all $a,x,y$. For $x\le y\le2x$ the two bounds determine the limit of $\mu_{\min}$ as $a\to\infty$ up to $5\cdot10^{-5}x$, and up to one percent of the difference between the Voigt and Reuss averages. For $y=2x$ we find $\mu_{\min}=\frac34x-\frac{x^2}{20a}+O(a^{-2})$, so the lower bound is sharp to this order. For weak anisotropy we prove an explicit lower bound to second order in $x-y$, and show that it is attained to that order when the Poisson ratio is at least $1/3$. The lower bound for all $a,x,y$ uses a translation (a quadratic form that is nonnegative on compatible fields); the constructions insert thin layers and average over rotations. The value of $\mu_{\min}$ for a general cubic crystal, and the corresponding question for other crystals, remain open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A polycrystal is a composite of one crystal in different orientations. If it is elastically isotropic, it has a bulk modulus $\kappa_*$ and a shear modulus $\mu_*$. Which pairs $(\kappa_*,\mu_*)$ are possible in three dimensions is Problem 13 of Milton's list \cite{Milton}; the bulk moduli are known, but not the shear moduli. The question is also Problem PC-91524 of Physics Commons \cite{PC}. We treat only cubic crystals, and for them only the smallest shear modulus.
+
+\paragraph{Setting.} Let $V=\mathrm{Sym}(3)$ with the Frobenius product, $h=I/\sqrt3$, and let $D\subset V$ be the five-dimensional space of trace-free matrices. A cubic crystal $C$ has, in its own frame, the eigenvalue $a=3\kappa$ on $h$, $x$ on the trace-free diagonal matrices (dimension 2) and $y$ on the off-diagonal ones (dimension 3); $a,x,y>0$. In the usual notation $a=c_{11}+2c_{12}$, $x=c_{11}-c_{12}$, $y=2c_{44}$. A texture is a periodic measurable field of rotations, with any lattice of periods. It has an effective tensor $C_*$. Let $\mathcal G=\mathcal G(a,x,y)$ be the norm closure of the set of all effective tensors. By the Reuss and Voigt bounds all eigenvalues of its members lie between $\min(a,x,y)$ and $\max(a,x,y)$, so $\mathcal G$ is compact. It is invariant under rotations. It contains the laminates of its members, with any layer normal: this is the usual separation of scales, and it is no restriction that a texture is periodic, since every lattice of periods is allowed. A hydrostatic strain produces the same hydrostatic stress in every grain, so $h$ is an eigenvector of every member of $\mathcal G$ with eigenvalue $a$. In particular the bulk modulus is fixed by the crystal. Let
+\[ \mu_{\min}(a,x,y)=\min\{\mu:\ \text{the isotropic tensor with eigenvalue $a$ on $h$ and $2\mu$ on $D$ lies in }\mathcal G\}; \]
+Lemma \ref{lem:trace} shows that this set is not empty. Put $m=(2x+3y)/10$. This is the Voigt average, an upper bound for the shear modulus of every isotropic member of $\mathcal G$. The Reuss average $\frac52(2/x+3/y)^{-1}$ is a lower bound.
+
+For $s\ge0$ put
+\begin{equation}\label{t0}
+ t_0(s)=\frac{5(x+s)(y+s)}{3x+2y+5s}-s,\qquad q(s)=4s^3-(2x+y)s^2-2y(x+y)s+3xy^2,
+\end{equation}
+\begin{equation}\label{sbar}
+ \bar s=\begin{cases}x,& y\ge2x,\\ s_1=\frac18\bigl(\sqrt{y^2+48xy}-y\bigr),& x\le y\le2x,\\ s_2,\ \text{the least positive root of }q,& y\le x.\end{cases}
+\end{equation}
+For $0<s<\bar s$ let $\Theta(s)=\theta(s)+\frac43s^2\max\{\rho_1(s),\rho_2(s)\}$ with
+\begin{gather*}
+ \theta(s)=\max\Bigl\{\frac{2s(6t_0+41s)}{3(3t_0-2s)},\ \frac{25s}{12}+\frac{3s^2}4\Bigl[\frac{2(x+y+2s)}{xy-s^2}+\frac1{y-s}\Bigr]\Bigr\},\qquad t_0=t_0(s),\\
+ \rho_1(s)=\frac{3x+4y+7s}{3xy-ys-4s^2},\qquad \rho_2(s)=\frac{5xy+2y^2+2(x-y)s-7s^2}{q(s)} .
+\end{gather*}
+All denominators are positive (Lemma \ref{lem:order}). The function $t_0(s)$ is strictly increasing for $x\ne y$ (Lemma \ref{lem:order}), $\frac12t_0(0)$ is the Reuss average, and $\Theta(s)\to0$ as $s\to0$.
+
+\begin{theorem}[lower bounds]\label{t1}
+\begin{enumerate}
+\item[(a)] If $0<s<\bar s$ and $a\ge\Theta(s)$, then $2\mu_{\min}(a,x,y)\ge t_0(s)$.
+\item[(b)] If $y>2x$ and
+\begin{equation}\label{a0}
+ a\ \ge\ a_0(x,y)=\frac{2x(34x+13y)}{3(2y-x)}+\frac{4x(5x+2y)}{3(y-2x)},
+ \qquad\text{then}\qquad \mu_{\min}(a,x,y)\ \ge\ \frac{x(x+4y)}{8x+2y}.
+\end{equation}
+\item[(c)] The limit $\mu_\infty(x,y)=\lim_{a\to\infty}\mu_{\min}(a,x,y)$ exists and $2\mu_\infty\ge t_0(\bar s)$.
+\end{enumerate}
+\end{theorem}
+
+In (b) put $c'=\frac12(c_{11}-c_{12})$. The bound is $\mu_{\min}\ge c'(c'+4c_{44})/(4c'+c_{44})$, and $y/x=c_{44}/c'$ is the Zener ratio. The threshold $a_0/x$ is $24.4$, $16.9$, $10.8$ for $y/x=3$, $4$, $8$. The numbers $\Theta(s)$ come from one simple choice of a quadratic form and are not optimal.
+
+\begin{theorem}[upper bound, and a sharp case]\label{t2}
+\begin{enumerate}
+\item[(a)] For all $a,x,y>0$
+\begin{equation}\label{muplus}
+ \mu_{\min}(a,x,y)\le\mu_\infty(x,y)\le\mu^+(x,y):=\frac{x\bigl(\sqrt{3y(8y^2+51xy+16x^2)/x}-3y\bigr)}{8(y+2x)}.
+\end{equation}
+\item[(b)] Let $x\le y\le2x$ and $\mu^-=\frac12t_0(s_1)=\dfrac{s_1(2s_1+x)}{s_1+3x}$. Then
+\[ \mu^-\le\mu_\infty\le\mu^+\le\mu^-+\min\Bigl\{\frac{x}{20000},\ \frac{\mu_V-\mu_R}{100}\Bigr\}, \]
+where $\mu_V=m$ and $\mu_R$ are the Voigt and Reuss averages.
+\item[(c)] Let $y=2x$. Then $\mu_{\min}(a,x,2x)<\frac34x$ for every $a>0$, and as $a\to\infty$
+\[ \mu_{\min}(a,x,2x)=\frac34x-\frac{x^2}{20\,a}+O(a^{-2}). \]
+In particular $\mu_\infty(x,2x)=\frac34x$. The Reuss and Voigt averages are $\frac57x$ and $\frac45x$.
+\end{enumerate}
+\end{theorem}
+For finite $a$ the construction also gives an upper bound: $x$ times the positive root of the quadratic \eqref{Pa} below, with $a/x$ and $y/x$ in place of $a$ and $y$.
+
+\begin{theorem}[weak anisotropy]\label{t3}
+Fix $a$ and $m$, let $r=a/(2m)$ and
+\[ w_0=\frac{4(4r+17)}{35(r+2)},\qquad w_1=\frac{7r+26}{14(r+2)},\qquad w_2=\frac{4r+11}{7(r+2)},\qquad w_*=\max(w_0,w_1,w_2). \]
+Let $x-y\to0$ with $(2x+3y)/10=m$. Then
+\[ \mu_{\min}\ \ge\ m-\frac{3w_*}{50\,m}(x-y)^2-O(|x-y|^3). \]
+If $r\ge4$, that is, if the Poisson ratio of the averaged material is at least $1/3$, then $w_*=w_2$ and equality holds up to $O(|x-y|^3)$. The constants in $O(\cdot)$ depend on $a$ and $m$.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Bogdan \cite{Bogdan} proved that for each admissible bulk modulus the shear moduli of isotropic polycrystals fill a closed interval, and notes that its ends are not known. In a submission to Physics Commons that is under review at the time of writing, Titov \cite{Titov} gives for general crystals a characterization by infinitely many tests. For cubic crystals he shows that the upper end is the Voigt average, by repeated small laminations averaged over the three cube axes. He also gives a strict lower estimate for $\mu_{\min}$, his (10). It holds for every $a$. In all cases with $a\ge1.5\,x$ that we compared numerically, Theorem \ref{t1} gives a larger value; see Table \ref{tab2}. For $a$ close to $x$ and weak anisotropy his estimate can be slightly larger: for $a=x$, $y=1.2x$ it is $0.55638\,x$, and Theorem \ref{t1} gives $0.55631\,x$. We learned the device of small averaged steps, used in Theorems \ref{t2} and \ref{t3}, from \cite{Titov}; it may be older.
+
+The classical polycrystal bounds of Hashin and Shtrikman (1962) assume more about the orientations than isotropy of $C_*$; Milton \cite{Milton} points out that these assumptions are not generally valid. We take the formulas for cubic crystals from \cite{ZC}; we did not consult the original paper. In \cite{ZC} it is also noted that correlated grains may lead to moduli outside them. For $a\to\infty$ and $y=2x$ the lower one is $\frac{22}{29}x\approx0.7586\,x$. By Theorem \ref{t2} it can be violated: the layered polycrystals constructed below have correlated orientations and reach $0.75\,x$. Table \ref{tab} shows the same for the other ratios up to $3$. Table \ref{tab} compares the bounds. We have not found the three theorems in the literature.
+
+\begin{table}[ht]\centering
+\begin{tabular}{cccccc}\toprule
+$y/x$&Reuss&Theorem \ref{t1}(c)&Theorem \ref{t2}(a)&Hashin--Shtrikman, lower&Voigt\\\midrule
+0.5&0.3125&0.3250&0.3289&0.3306&0.3500\\
+0.8&0.4348&0.4368&0.4371&0.4377&0.4400\\
+1.2&0.5556&0.5574&0.5575&0.5581&0.5600\\
+1.5&0.6250&0.6356&0.6357&0.6389&0.6500\\
+2&0.7143&0.7500&0.7500&0.7586&0.8000\\
+3&0.8333&0.9285&0.9394&0.9545&1.1000\\
+5&0.9615&1.1666&1.2331&1.2317&1.7000\\\bottomrule
+\end{tabular}
+\caption{Values of $\mu/x$ for $a\to\infty$. The limit $\mu_\infty$ lies between the columns for Theorems \ref{t1}(c) and \ref{t2}(a). The values for Theorem \ref{t1}(c) are rounded down, those for Theorem \ref{t2}(a) up, the others to the nearest last digit. The Hashin--Shtrikman value is not a bound for all isotropic polycrystals.}\label{tab}
+\end{table}
+
+\begin{table}[ht]\centering
+\begin{tabular}{cccccccc}\toprule
+$a/x$&$y/x$&Reuss&\cite{Titov}, (10)&Theorem \ref{t1}&numerical&Voigt\\\midrule
+5&0.5&0.3125&0.3172&0.3231&0.3239&0.3500\\
+5&2&0.7143&0.7266&0.7383&0.7433&0.8000\\
+5&4&0.9091&0.9550&1.0194&1.0448&1.4000\\
+10&0.5&0.3125&0.3172&0.3241&0.3245&0.3500\\
+10&2&0.7143&0.7266&0.7430&0.7460&0.8000\\
+10&4&0.9091&0.9550&1.0456&1.0625&1.4000\\
+20&2&0.7143&0.7266&0.7465&0.7478&0.8000\\
+20&4&0.9091&0.9550&1.0625&1.0625&1.4000\\
+20&8&1.0526&1.1382&1.3750&1.3750&2.6000\\\bottomrule
+\end{tabular}
+\caption{Lower bounds for $\mu_{\min}/x$ at finite $a$, with the Voigt average (an upper bound) for comparison. The values for \cite{Titov} and Theorem \ref{t1} are rounded down, the others to the nearest last digit. For Theorem \ref{t1} the best $s$ is used. ``Numerical'' is the best bound of the same type, from a semidefinite program in floating point.}\label{tab2}
+\end{table}
+
+\paragraph{Idea of the proofs.} We apply the five trace-free unit loads at once and add their energies. For the lower bound in Theorem \ref{t1} we look for a rotation-invariant quadratic form $T$ on five-tuples of strains which is nonnegative on compatible fields and lies below the energy of the crystal. Its value on the mean strain is then a lower bound for the energy. For the constructions we insert thin layers into a polycrystal in many directions at equal rates, which gives a differential equation for the shear modulus. In the weakly anisotropic case the number $w_*$ is the largest energy loss of a Fourier mode; for $r\ge4$ a layered structure contains only modes with this loss.
+
+\paragraph{Limits.} We do not know the exact value of $\mu_{\min}$ for any finite $a$ when $x\ne y$, and we do not know whether the limit bound in Theorem \ref{t1}(c) is attained for $y\ne2x$ (it is trivially attained for $y=x$). For $r<4$ we do not know whether the second-order lower bound of Theorem \ref{t3} is attained. Other crystal classes are not treated.
+
+\section{Reduction to a trace}
+For a tensor $A$ write $\tr_DA=\sum_{i=1}^5e_i:Ae_i$, where $e_1,\dots,e_5$ is an orthonormal basis of $D$.
+
+\begin{lemma}\label{lem:trace}
+For every $A\in\mathcal G$ there is an isotropic member of $\mathcal G$ with shear modulus at most $\frac1{10}\tr_DA$. Hence
+\begin{equation}\label{tr} \mu_{\min}(a,x,y)=\min_{A\in\mathcal G}\tfrac1{10}\tr_DA=\inf_{\text{textures}}\tfrac1{10}\tr_DC_* , \end{equation}
+and $\mu_{\min}$ is nondecreasing in $a$.
+\end{lemma}
+\begin{proof}
+This is close to Step 1 in the proof of Proposition 13 in \cite{Bogdan}; we give a short argument. Let $G_0=A$. Given $G_j\in\mathcal G$, laminate its images under the 60 rotations of the icosahedral group successively, in any order and with any layer normals, so that each has volume fraction $1/60$, and call the result $G_{j+1}\in\mathcal G$. Let $\bar G_j$ be the arithmetic mean of the images. It is isotropic, because an elasticity tensor has only components of degree $0,2,4$ and the icosahedral group has no nonzero invariants of degree $2$ or $4$ (the lowest positive degree of an invariant harmonic polynomial is $6$). Constant strain is an admissible trial field, so $G_{j+1}=\bar G_j-L_j$ with $L_j\ge0$, and $\tr L_j=\tr G_j-\tr G_{j+1}$. The traces are nonincreasing and nonnegative, so $\tr L_j\to0$ and $L_j\to0$. By compactness a subsequence of $G_{j+1}$ converges to an isotropic member $B$ with $\tr B\le\tr A$. The eigenvalue on $h$ is always $a$, so the shear modulus of $B$ is at most $\frac1{10}\tr_DA$. The converse inequality in \eqref{tr} is clear. For a fixed texture $C_*$ does not decrease when $a$ increases, which gives the last statement.
+\end{proof}
+Since also $\mu_{\min}\le m$, the limit $\mu_\infty$ in Theorem \ref{t1}(c) exists.
+
+\section{The lower bound}\label{sec:lower}
+\subsection{The form \texorpdfstring{$T$}{T}}
+A five-tuple of strains, one for each load $e_i$, is an element $S$ of $V\otimes D$; the second factor is the space of loads. Write $S=h\otimes\tau+S^D$ with $\tau\in D$ and $S^D\in D\otimes D$. Under simultaneous rotation of both factors $D\otimes D=\bigoplus_{L=0}^4H_L$ with $\dim H_L=2L+1$; let $P_L$ be the orthogonal projections. For $S^D=\sum_jA_j\otimes B_j$ let $\Phi(S^D)$ be the trace-free part of $\sum_j\frac12(A_jB_j+B_jA_j)$; this is an element of $D$, and $\Phi$ commutes with rotations. For $0<s<\bar s$ and $t_0=t_0(s)$ put
+\begin{equation}\label{T}
+ S\cdot TS=S^D\!\cdot\bigl(t_0P_0+t_1P_1+\tfrac43sP_2+sP_3-sP_4\bigr)S^D+\theta|\tau|^2+\tfrac{8}{\sqrt3}\,s\;\tau:\Phi(S^D),
+\end{equation}
+\begin{equation}\label{t1def}
+ t_1=s+\frac{5(xy-s^2)(y-s)}{2(x+y+2s)(y-s)+xy-s^2},\qquad\theta=\theta(s).
+\end{equation}
+The form is invariant under simultaneous rotation. With $v=\sum_ie_i\otimes e_i\in H_0$, $|v|^2=5$, we have $v\cdot Tv=5t_0$, since $\Phi(v)=0$.
+
+\begin{lemma}\label{lem:order}
+Let $s_1,s_2$ be as in \eqref{sbar}. Then $q$ has a positive root, $\bar s=\min\{x,s_1,s_2\}$ and $\bar s\le\min(x,y)$. For $0<s<\bar s$ the numbers $x-s$, $y-s$, $xy-s^2$, $3xy-ys-4s^2$, $q(s)$ are positive, and $t_0(s)\ge\min(x,y)>s$; in particular $3t_0(s)-2s>0$. If $x\ne y$, then $t_0(s)$ is strictly increasing for $s\ge0$.
+\end{lemma}
+\begin{proof}
+One computes
+\begin{equation}\label{qv} q(x)=x(x-y)(2x-y),\qquad q(y)=y^2(y-x),\qquad q(s_1)=\tfrac32y(y-x)(x-s_1), \end{equation}
+the last because $4s_1^2+ys_1=3xy$. Also $s_1\ge x$ if and only if $y\ge2x$, because $4s^2+ys$ is increasing for $s\ge0$, equals $3xy$ at $s_1$ and equals $4x^2+xy$ at $x$. The product of the roots of $q$ is $-\frac34xy^2<0$ and their sum is $\frac14(2x+y)>0$, so there is exactly one negative root, and the other two are positive or not real.
+
+If $y\ge2x$, then $q(\frac32x)=x^2(9x-\frac{21}4y)<0<q(0)$, so there is a positive root. The function $q'$ is convex, $q'(0)<0$ and $q'(x)=8x^2-4xy-2y^2<0$; so $q$ decreases on $[0,x]$ to $q(x)\ge0$. Hence $s_2\ge x$, and the minimum is $x$.
+If $x\le y\le2x$, then $q(x)\le0$, so the positive roots exist and $x$ lies between them. Now $s_1\le x$ and $q(s_1)\ge0$, so $s_1\le s_2$.
+If $y\le x$, then $q(y)\le0$ gives $s_2\le y\le x$; and $s_1<x$, $q(s_1)\le0$ give $s_2\le s_1$.
+
+In all cases $\bar s\le\min(x,y)$. The signs follow, since $3xy-ys-4s^2>0$ for $0\le s<s_1$ and $q>0$ on $[0,s_2)$. Finally $t_0(s)+s=\bigl(\frac{2/5}{x+s}+\frac{3/5}{y+s}\bigr)^{-1}$ is a weighted harmonic mean of $x+s$ and $y+s$, so $t_0(s)\ge\min(x,y)$. By the Cauchy--Schwarz inequality the derivative of $t_0(s)+s$ is at least $1$, with equality only if $x+s=y+s$. So $t_0(s)$ is strictly increasing if $x\ne y$, and constant if $x=y$.
+\end{proof}
+
+\begin{lemma}\label{lem:modes}
+Let $0<s<\bar s$. For every unit vector $n$, $T\ge0$ on $\{\sym(n\otimes u):u\in\mathbb R^3\}\otimes D$.
+\end{lemma}
+\begin{proof}
+We may take $n=e_3$. The space has dimension 15. Let
+\begin{gather*}
+ N_1=2\sym(e_3\otimes e_1),\quad N_2=2\sym(e_3\otimes e_2),\quad N_3=e_3\otimes e_3,\\
+ b_1=\mathrm{diag}(1,-1,0),\ \ b_2=\mathrm{diag}(-1,-1,2),\ \ b_3=N_2,\ \ b_4=N_1,\ \ b_5=2\sym(e_1\otimes e_2),
+\end{gather*}
+and write $pq$ for $N_p\otimes b_q$. The form $T$ is also invariant under reflections, because $-I$ acts trivially on $V$ and $D$, so that a reflection acts like a rotation. Rotation about $n$ and reflection in a plane containing $n$ split the space into sectors, which are orthogonal for $T$. They have the bases
+\begin{align*}
+ M=0:&\quad\{14+23,\,32\},\quad\{13-24\};&
+ M=1:&\quad\{12,\,11+25,\,34\},\quad\{22,\,15-21,\,33\};\\
+ M=2:&\quad\{14-23,\,31\},\quad\{13+24,\,35\};&
+ M=3:&\quad\{11-25\},\quad\{15+21\}.
+\end{align*}
+In these bases the form $T$ has the following matrices.
+By \eqref{t1def} and Lemma \ref{lem:order}, $t_1>s$.
+\begin{itemize}
+\item $M=0$, even:\[\begin{pmatrix}\frac{16}{15}(3t_0-2s)&\frac8{15}(3t_0+13s)\\[2pt]\frac8{15}(3t_0+13s)&\frac45t_0+\frac{24}5s+2\theta\end{pmatrix},\quad\text{with determinant}\quad\frac{32}{15}\bigl[(3t_0-2s)\theta-\tfrac23s(6t_0+41s)\bigr].\] It is $\ge0$ by the first term in the definition of $\theta$, and $3t_0-2s>0$.
+\item $M=0$, odd: the number $\frac85(t_1+4s)>0$.
+\item $M=1$, twice:
+\[\frac25\begin{pmatrix}9t_1-4s&-2(3t_1-8s)&-(3t_1+2s)\\-2(3t_1-8s)&4(t_1+4s)&2(t_1+4s)\\-(3t_1+2s)&2(t_1+4s)&t_1+\frac{16}9s+\frac53\theta\end{pmatrix}.\]
+The second diagonal entry is positive, the first two rows and columns have the determinant $\frac4{25}\cdot320\,s(t_1-s)>0$, and the full determinant is $\frac{8}{125}\cdot\frac{400}9\,s\,\bigl[4(t_1-s)(3\theta-4s)-9s(t_1+4s)\bigr]$. It is $\ge0$ if and only if $\theta\ge\frac{25}{12}s+\frac{15s^2}{4(t_1-s)}$, and by \eqref{t1def} the right side is the second term in the definition of $\theta$.
+\item $M=2$, twice: $\mathrm{diag}\bigl(0,\frac23\theta-\frac89s\bigr)\ge0$, because $\theta\ge\frac{25}{12}s$.
+\item $M=3$, twice: $0$.
+\end{itemize}
+The entries were obtained by an exact computation.
+\end{proof}
+
+\begin{lemma}\label{lem:crystal}
+Let $0<s<\bar s$ and $a\ge\Theta(s)$. Then $T\le C\otimes\Id$ on $V\otimes D$.
+\end{lemma}
+\begin{proof}
+For the moment let $t_0,t_1,s,a,\theta$ be independent variables. The matrix $C\otimes\Id-T$ is block diagonal for the cubic group, and in an orthonormal basis (exact computation, Section \ref{sec:ver})
+\begin{equation}\label{det}
+\det(C\otimes\Id-T)=\alpha\,(x-s)\,E^2\,F^3\,\Gamma^3,
+\end{equation}
+\begin{align*}
+ \alpha&=(x+s)(y+s)-\tfrac15(t_0+s)(3x+2y+5s),\\
+ E&=\tfrac13(a-\theta)(3xy-ys-4s^2)-\tfrac49s^2(3x+4y+7s),\\
+ \Gamma&=\tfrac13(a-\theta)\,q(s)-\tfrac49s^2\bigl(5xy+2y^2+2(x-y)s-7s^2\bigr),\\
+ F&=(xy-s^2)(y-s)-\tfrac15(t_1-s)\bigl[2(x+y+2s)(y-s)+xy-s^2\bigr].
+\end{align*}
+(The program verifies \eqref{det} for $x=1$ and $\theta=0$. This is enough: $a$ and $\theta$ enter $C\otimes\Id-T$ only through $a-\theta$, and both sides are homogeneous of the same degree.) The coefficient of $a^5$ in \eqref{det} is the determinant $\Delta$ of the restriction of $C\otimes\Id-T$ to $D\otimes D$; so $\Delta=\alpha(x-s)F^3\bigl[\frac13(3xy-ys-4s^2)\bigr]^2\bigl[\frac13q(s)\bigr]^3$.
+
+Now fix $s$ as in the lemma. First consider the restriction to $D\otimes D$ along the path $0\le\sigma\le s$, with $\sigma$ in place of $s$, $t_1=\sigma$, and $t_0=t_0(\sigma)-\eta$, $\eta>0$ small. At $\sigma=0$ it is $C\otimes\Id-(t_0(0)-\eta)P_0$, where $P_0$ is the projection onto the line of $v$, and $\frac15\,v\cdot(C\otimes\Id)^{-1}v=\frac15(2/x+3/y)=1/t_0(0)$; so it is positive definite. Along the path $\alpha>0$ by the choice of $t_0$, $F=(xy-\sigma^2)(y-\sigma)>0$, and the other factors of $\Delta$ are positive by Lemma \ref{lem:order}. So the matrix stays positive definite. Next, at $\sigma=s$, increase $t_1$ from $s$ to any value below \eqref{t1def}: $F$ is linear in $t_1$ and vanishes only at \eqref{t1def}, so the matrix stays positive definite. Hence the full matrix on $V\otimes D$ is positive definite if $a$ is large: its block on $h\otimes D$ is $(a-\theta)\Id$ and the coupling between the two blocks does not depend on $a$, so the Schur complement of the block on $D\otimes D$ is positive definite for large $a$. Now decrease $a$: $E$ and $\Gamma$ are increasing in $a$ and positive as long as $a>\theta+\frac43s^2\max\{\rho_1,\rho_2\}=\Theta(s)$. So the full matrix is positive definite for all $a>\Theta(s)$. Let $\eta\to0$, $t_1$ tend to \eqref{t1def} and $a$ to its value.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{t1}}
+\emph{Part (a).} Take any texture and let $S\in V\otimes D$ be the five-tuple of its equilibrium strains with means $e_1,\dots,e_5$. Since $T$ is invariant under simultaneous rotation, Lemma \ref{lem:crystal} holds for the crystal in every orientation, so $\sum_iS_i:C_zS_i\ge S\cdot TS$ at almost every point, with $C_z$ the local tensor. By the energy identity the mean of the left side is $\sum_ie_i:C_*e_i=\tr_DC_*$. We average and use Parseval's identity. The mean of $S$ is $v$; it has no hydrostatic part, because the loads $e_i$ are trace-free, and it contributes $5t_0$. The other Fourier coefficients lie, with real and imaginary parts, in the spaces of Lemma \ref{lem:modes} and contribute nonnegative terms. So $\tr_DC_*\ge5t_0(s)$, and \eqref{tr} gives $10\mu_{\min}\ge5t_0(s)$.
+
+\emph{Part (b).} Let $y>2x$. All expressions extend continuously to $s=x=\bar s$, because $x<y$, $3xy-xy-4x^2=2x(y-2x)>0$ and $q(x)=x(y-x)(y-2x)>0$. There one finds
+\[ t_0(x)=\frac{x(x+4y)}{4x+y},\qquad \rho_1(x)=\rho_2(x)=\frac{5x+2y}{x(y-2x)},\qquad t_1=\frac{x(7y+2x)}{2y+7x}, \]
+and the first term in $\theta(x)$ is $\frac{2x(34x+13y)}{3(2y-x)}$. It is the larger one: the condition $4(t_1-x)(3\theta-4x)\ge9x(t_1+4x)$ for this $\theta$ reduces to $2y^2+15xy-26x^2\ge0$, which holds for $y\ge2x$. So $\Theta(x)=a_0$. If $a>a_0$, then $a\ge\Theta(s)$ for $s<x$ close to $x$, and (a) gives $2\mu_{\min}\ge t_0(x)$ in the limit $s\to x$. If $a=a_0$, Lemmas \ref{lem:modes} and \ref{lem:crystal} hold for $s=x$ by continuity (let $s\to x$ and $a\to a_0$ together), and the proof of (a) applies.
+
+\emph{Part (c).} For every $s<\bar s$ part (a) applies to all large $a$, so $2\mu_\infty\ge t_0(s)$. Let $s\to\bar s$. \qed
+
+\section{Constructions}
+\subsection{Thin layers}
+Let $G,A\in\mathcal G$ and let $n$ be a unit vector. Laminate a small volume fraction $f$ of $A$ with $G$, with layer normal $n$. Let $N:\mathbb R^3\to V$, $Nq=\sym(n\otimes q)$, and $J=A-G$. Continuity of the traction gives for the laminate the exact formula
+\[ G+fJ-f(1-f)\,JN\bigl[(1-f)N^TAN+fN^TGN\bigr]^{-1}N^TJ, \]
+and hence
+\begin{equation}\label{layer} G+f\bigl[J-JN(N^{T}AN)^{-1}N^{T}J\bigr]+O(f^2). \end{equation}
+If we do this for all images of the pair $(A,n)$ under a finite group of rotations, one after another and with equal small fractions, the first-order terms are averaged over the group. Here $N^TAN$ and $N^TGN$ are at least $\frac12\min(a,x,y)\,I$, because $|Nq|^2\ge\frac12|q|^2$. So the inverse in the exact formula is bounded uniformly in $f$, and since $\mathcal G$ is bounded the remainder in \eqref{layer} is at most a constant times $f^2$, uniformly in $G,A\in\mathcal G$ and $n$. With other constants this remains true on a sufficiently small neighbourhood of $\mathcal G$, and there the first-order term is Lipschitz in $(G,A)$. So for the corresponding differential equation this is a one-step method with local error $O(f^2)$: on a bounded time interval of length $\mathcal T$ about $\mathcal T/f$ steps are made and the total error is $O(f)$ by Gr\"onwall's inequality. All approximations lie in $\mathcal G$. So, as long as the solution of the differential equation stays in the neighbourhood of $\mathcal G$ where the estimates hold, it is the limit of points of $\mathcal G$ as $f\to0$ and hence lies in the closed set $\mathcal G$. It can therefore never reach the boundary of the neighbourhood; it exists and stays in $\mathcal G$ for all positive times, and so do its limits as $t\to\infty$. The same holds if $A$ is not fixed but a function of the current tensor $G$ that is Lipschitz on a neighbourhood of $\mathcal G$ and maps $\mathcal G$ into $\mathcal G$; in Section 5.3 we use $A=RG$ with a fixed rotation $R$.
+
+\subsection{Proof of Theorem \ref{t2}(a), (b)}
+By scaling let $x=1$. Laminate two grains in proportions $\frac13,\frac23$ with layer normal $X$. Let $Z$ be a unit vector orthogonal to $X$, and orient the grains so that the crystal coordinates of $(X,Z)$ are
+\[ \tfrac1{\sqrt2}(1,-1,0),\ (0,0,1)\qquad\text{and}\qquad \tfrac1{\sqrt2}(1,0,-1),\ -\tfrac1{\sqrt2}(1,0,1), \]
+respectively. Call the laminate $A$. By Lemma \ref{lem:trace} there is an isotropic $G\in\mathcal G$; let $\mu$ be its shear modulus. Insert thin layers of $A$ with normal $Z$, averaged over the images of the pair $(A,Z)$ under the icosahedral group. As in the proof of Lemma \ref{lem:trace}, $G$ stays isotropic, and with volume rate $dt$ \eqref{layer} gives
+\begin{equation}\label{ode}
+ 10\,\frac{d\mu}{dt}=\tr_D\bigl[J-JN(N^{T}AN)^{-1}N^{T}J\bigr]=-\frac{P_a(\mu)}{3y(y+2)(a+2y)(2a+y+3)},
+\end{equation}
+\begin{equation}\label{Pa}
+\begin{aligned}
+ P_a(\mu)={}&8(y+2)\bigl[2a^2(y+2)+a(5y^2+19y+6)+2y^3+19y^2+15y\bigr]\mu^2\\
+ &+6y(y+2)\bigl[2a^2+a(y-1)-2y^2-6y\bigr]\mu\\
+ &-3y\bigl[a^2(2y^2+12y+4)+a(3y^3+29y^2+26y+2)+12y^3+32y^2+4y\bigr]
+\end{aligned}
+\end{equation}
+(exact computation, Section \ref{sec:ver}). The leading coefficient of $P_a$ is positive and $P_a(0)<0$, so $P_a$ has one positive root $\mu_a$. If $\mu>\mu_a$ at the start, $\mu$ decreases to $\mu_a$ as $t\to\infty$. In all cases $\mu_{\min}\le\mu_a$. As $a\to\infty$, $P_a/(2a^2)$ tends to
+\[ P_\infty(\mu)=8(y+2)^2\mu^2+6y(y+2)\mu-3y(y^2+6y+2), \]
+whose positive root is \eqref{muplus}. So $\mu_\infty\le\mu^+$, and $\mu_{\min}\le\mu_\infty$ by Lemma \ref{lem:trace}. This is (a).
+
+For (b) let $1\le y\le2$ and $s=s_1$. Then $4s^2+ys=3y$, so $y=4s^2/(3-s)$, and $s$ runs over $[\frac34,1]$. Inserting this in \eqref{t0} gives $\mu^-=s(2s+1)/(s+3)$. The lower bound is Theorem \ref{t1}(c). Since $P_\infty$ is increasing for $\mu>0$, the last inequality in (b) follows from $P_\infty(\mu^-+\frac1{20000})\ge0$ and $P_\infty(\mu^-+\frac1{100}(\mu_V-\mu_R))\ge0$. The left sides are rational functions of $s$ with rational coefficients. The first has no zero on $[\frac34,1]$; the second is $(4s-3)^2$ times a function without zero there; and both are positive at $s=\frac9{10}$. This was checked with Sturm sequences in exact arithmetic (Section \ref{sec:ver}). \qed
+
+\subsection{Proof of Theorem \ref{t2}(c)}
+By scaling let $x=1$, $y=2$. Then $\bar s=1$, $t_0(1)=\frac32$ and $t_0'(1)=\frac1{24}$. As $s\to1$, $\theta(s)$ stays bounded, $\rho_1(s)=\frac{11+7s}{2(1-s)(3+2s)}$ and $\rho_2(s)=\frac{18-2s-7s^2}{4(1-s)(3-s^2)}$, so
+\[ \Theta(s)=\frac{12}{5(1-s)}+O(1). \]
+$\Theta$ is continuous, so for large $a$ there is $s$ with $\Theta(s)=a$ and $1-s=\frac{12}{5a}+O(a^{-2})$. Theorem \ref{t1}(a) gives $2\mu_{\min}\ge\frac32-\frac1{24}\cdot\frac{12}{5a}-O(a^{-2})=\frac32-\frac1{10a}-O(a^{-2})$.
+
+For the upper bound we use the root $\mu_a$ of $P_a$. For $y=2$ we have $P_a=4p_a$ with
+\[ p_a(\mu)=(64a^2+512a+976)\mu^2+(24a^2+12a-240)\mu-(54a^2+291a+348). \]
+Here $p_a(\frac34)=6a+21>0$, so $\mu_{\min}\le\mu_a<\frac34$. Finally $p_a'(\frac34)=120a^2+O(a)$, so $\mu_a=\frac34-\frac{6a+21}{120a^2}+O(a^{-2})=\frac34-\frac1{20a}+O(a^{-2})$, which matches the lower bound. \qed
+
+\section{Weak anisotropy}
+\subsection{Loss factors}
+Let $\bar C$ be the isotropic tensor with eigenvalues $a$ and $2m$. The crystal in a given orientation is $C_z=\bar C+(x-y)H_z$, where $H_z$ is a rotated copy of the tensor $H$ with eigenvalues $0$ on $h$, $\frac35$ on the diagonal and $-\frac25$ on the off-diagonal trace-free matrices. $H$ is completely symmetric and trace-free, that is, purely of degree $4$, and $|H|^2=2\cdot\frac9{25}+3\cdot\frac4{25}=\frac65$.
+
+Fix a unit vector $n$ and let $N$ be as above. A tensor of degree 4 is a sum of components of weight $M=0,\pm1,\dots,\pm4$ under rotation about $n$. For a real tensor $F$ of degree $4$ with components $F_M$ (the part of weight $\pm M$) we have
+\begin{equation}\label{w}
+ \tr_D\bigl[FN(N^{T}\bar CN)^{-1}N^{T}F\bigr]=\sum_{M=0}^4\frac{w_M}{2m}|F_M|^2,\qquad w_3=\tfrac12,\quad w_4=0,
+\end{equation}
+with $w_0,w_1,w_2$ from Theorem \ref{t3}. There are no mixed terms, because the left side is invariant under rotation about $n$. The numbers $w_M$ follow from one tensor of each weight (exact computation, Section \ref{sec:ver}). One finds
+\begin{equation}\label{diff}
+ w_2-w_0=\frac{4r-13}{35(r+2)},\quad w_2-w_1=\frac{r-4}{14(r+2)},\quad w_2-w_3=\frac{r+8}{14(r+2)} .
+\end{equation}
+So $w_3,w_4<w_2$ always, and $w_*=w_2$ for $r\ge4$. The Poisson ratio of $\bar C$ is $(r-1)/(2r+1)$, which is at least $\frac13$ if and only if $r\ge4$.
+
+\subsection{The lower bound}
+Write $\delta=x-y$. At every point $\tr_DC_z=10m$. The eigenvalues of $H_z$ are $0,\frac35,-\frac25$, so $C_z\ge(1-c|\delta|)\bar C$ with $c=\frac3{10m}$. For a texture let $f_i$ be the fluctuation of the strain under the load $e_i$. Since $\bar Ce_i$ is constant,
+\[ e_i:C_*e_i\ \ge\ \av{e_i:C_ze_i}+2\delta\av{f_i:H_ze_i}+(1-c|\delta|)\av{f_i:\bar Cf_i}. \]
+We minimize the right side over compatible $f_i$, one Fourier mode at a time, and sum over $i$. With the Fourier coefficients $\hat H(k)$ of $z\mapsto H_z$ and \eqref{w}, applied to real and imaginary parts,
+\[ \tr_DC_*\ \ge\ 10m-\frac{\delta^2}{1-c|\delta|}\cdot\frac{w_*}{2m}\sum_{k\ne0}|\hat H(k)|^2\ \ge\ 10m-\frac{\delta^2}{1-c|\delta|}\cdot\frac{w_*}{2m}\cdot\frac65 . \]
+Divide by 10 and use \eqref{tr}.
+
+\subsection{Attainment for \texorpdfstring{$r\ge4$}{r at least 4}}
+Let $n=(1,1,0)/\sqrt2$ in the frame of the cube and let $R$ be the rotation by $90^\circ$ about $n$. Since $n$ is a two-fold axis, $H$ has only the weights $0,\pm2,\pm4$ about $n$. The rotation $R$ fixes the weights $0,\pm4$ and reverses the sign of the weights $\pm2$. Hence $H-RH$ is of weight $\pm2$ only. Let $\lambda=\langle H,RH\rangle/|H|^2$; the value is $\lambda=-\frac{11}{24}$, so $H-RH\ne0$, and $|H-RH|^2=2(1-\lambda)\cdot\frac65$.
+
+Let $G\in\mathcal G$ be cubic with eigenvalues $a,x',y'$, and put $\delta'=x'-y'$, $m'=(2x'+3y')/10$. Insert thin layers of the rotated copy $RG$ with normal $n$, averaged over the images under the 24 rotations of the cube. Then $G$ stays cubic with the same axes and follows an autonomous smooth differential equation for $(\delta',m')$, by \eqref{layer} with $J=\delta'(RH-H)$. The average of $RH$ over the cube group is $\lambda H$, since the tensors of degree 4 with cubic symmetry are the multiples of $H$. The matrix $N^{T}(RG)N$ differs from $N^{T}\bar C'N$ by $O(\delta')$, where $\bar C'$ is isotropic with eigenvalues $a,2m'$. Therefore, with $w_2'=w_2(a/(2m'))$,
+\[ \dot\delta'=-(1-\lambda)\delta'+O(\delta'^2),\qquad
+10\,\dot m'=-\frac{w_2'}{2m'}\cdot\frac{12}5(1-\lambda)\,\delta'^2+O(|\delta'|^3). \]
+Start at the crystal, $\delta'=\delta$, $m'=m$, with $|\delta|$ small. As long as $|\delta'|\le|\delta|$ and $|m'-m|\le\frac m2$, the constants in $O(\cdot)$ are uniform; for small $|\delta|$ then $|\delta'|$ decays at least like $e^{-(1-\lambda)t/2}$, and $|\dot m'|\le c'\delta'^2$ gives $|m'-m|\le c'\delta^2/(1-\lambda)<\frac m2$. So the two conditions are never violated. Hence $\delta'\to0$ exponentially and $m'=m+O(\delta^2)$ for all $t\ge0$, and $w_2'/m'$ may be replaced by $w_2/m$ with an error $O(\delta^2)$. Integrating $dm'/d\delta'=\frac{3w_2}{25m}\delta'+O(\delta'^2)+O(\delta^2|\delta'|)$ from $\delta$ to $0$, we obtain in the limit an isotropic member of $\mathcal G$ with shear modulus $m-\frac{3w_2}{50m}\delta^2+O(|\delta|^3)$. \qed
+
+\section{Verification}\label{sec:ver}
+\subsection{Exact computations}
+The following computations belong to the proofs. They were done symbolically, with exact arithmetic, by three short programs.
+\begin{itemize}
+\item \texttt{checks/theorem1.py}: the matrices in Lemma \ref{lem:modes}, their determinants, the identity \eqref{det}, the values \eqref{qv}, and the formulas in part (b) of the proof. It also prints Table \ref{tab} in floating point, except for the column of Theorem \ref{t2}(a), which is printed by \texttt{checks/theorem2.py}.
+\item \texttt{checks/theorem2.py}: the right side of \eqref{ode} for general $a$ and $y$, the polynomial $P_\infty$ and its root, the two inequalities in the proof of Theorem \ref{t2}(b), $p_a(\frac34)$, $p_a'(\frac34)$, $t_0'(1)$ and the formulas for $\rho_1,\rho_2$ at $y=2x$.
+\item \texttt{checks/theorem3.py}: the numbers $w_M$, \eqref{diff}, $|H|^2$, $\lambda$, and the fact that $H-RH$ has the loss factor $w_2$.
+\end{itemize}
+\subsection{Numerical experiments}
+The following floating-point experiments are not part of the proofs. A semidefinite program finds the best lower bound of the translation type for given $(a,x,y)$ (Table \ref{tab2}), and a local search over laminates of up to eight grains (three levels), in two cases below of up to 16 grains (four levels), inserted as in Section 4.1, gives constructions.
+\begin{itemize}
+\item For $a=10^4x$ and $y=1.2x$, $1.5x$, $1.8x$ the best constructions exceed the semidefinite lower bound at the same $a$ by about $1.5\cdot10^{-4}$, $1.4\cdot10^{-4}$ and $2\cdot10^{-5}$ of the difference between the Voigt and Reuss averages. For $a=10^6x$, $y=1.5x$ a longer search from many starting points gave gaps of about $9\cdot10^{-4}$, $10^{-4}$ and $5\cdot10^{-5}$ of the same difference above Theorem \ref{t1}(c), with one, two and three levels; a short search with four levels gave no improvement. We do not know whether the gap tends to zero.
+\item In some other cases that we tried the gaps are larger: about $1\%$ for $a=10^4x$, $y=0.8x$, $2\%$ for $a=10^4x$, $y=2.5x$ and for $a=x$, $y=1.5x$, and $2.8\%$ for $a=\frac34x$, $y=\frac14x$.
+\item For $y=2x$ and $a=100x$ the constructions and the semidefinite bound are $0.749514\,x$ and $0.749512\,x$.
+\item For $x-y=\pm0.02$, $-0.01$ and $a/x=5$, $20$, $10^4$ the path of Section 5.3 and the semidefinite bound agree with the second-order formula, with errors of the size of $|x-y|^3$. For $a/x=1$ and $3$, where $r<4$, the path stays above the formula at second order.
+\item For $r<4$ we searched for laminates of up to 16 grains (four levels), inserted in thin layers into an isotropic material, that lose the most energy at second order. The search is local. The best coefficient in place of $w_*$ was $0.6666$ for $r=3$ ($w_*=0.6714$, $w_2=0.6571$), $0.7063$ for $r=2$ ($w_*=0.7143$) and $0.7816$ for $r=1$ ($w_*=0.8$). So for $r<4$ the second-order lower bound may not be sharp; this is not proved.
+\end{itemize}
+\subsection{Code}
+The programs and their output are available at\\ \url{https://github.com/ssong26/Cubic_Polycrystal_Shear}. There is no formal (Lean) proof.
+
+\section*{Human and AI contributions}
+The author started the project and set its aims in general terms; the problem was selected from a list of open problems by an AI system. The mathematics, the programs, the literature search and the text were produced by Claude Opus 5.6 (Anthropic), used through Claude Code. The device of small averaged laminations was taken from \cite{Titov}. The same model reviewed earlier versions in a separate session. The first review found no error in the statements of the theorems; it pointed out an insufficient reason for the existence of the limit $\mu_\infty$ and a step in the proof of Theorem \ref{t1} that had been checked only in floating point. It supplied an earlier form of the identity \eqref{det}, the proof of the three cases in \eqref{sbar} and the comparison with the Hashin--Shtrikman bounds. The second review supplied the proof of Lemma \ref{lem:trace} and corrected the description of the numerical gaps and of \cite{Titov}. The third review, of the first full version of this paper, found no mathematical error. After it, the form \eqref{T} with hydrostatic coupling, parts (a) and (b) of Theorem \ref{t1} and the first-order term in Theorem \ref{t2} were added by the same model. A fourth review, of these additions, found no mathematical error and corrected the comparison with \cite{Titov}. Gemini Neon (Google) was asked to refute the first full version, before these additions. It rederived the results with its own programs and found no error in the theorems, including the parts of Theorem \ref{t2} and Theorem \ref{t3} that are unchanged here; it pointed out missing arguments for the passage from thin layers to the differential equation, for the properties of $\mathcal G$ and for the uniform estimate in Section 5.3, which are now included. In a second test Gemini Neon examined the added results: Theorem \ref{t1} in its present form and part (c) of Theorem \ref{t2} with the first-order term. It rederived them with its own programs and found no error; it asked for the bases in Lemma \ref{lem:modes}, the reason for positivity at large $a$ in Lemma \ref{lem:crystal} and a remark on the mean in the proof of Theorem \ref{t1}, which are now included. It did not run the semidefinite programs behind the column ``numerical'' of Table \ref{tab2} and did not consult \cite{Titov}. While the second test was running, the same Claude model added parts (a) and (b) of Theorem \ref{t2}; these were not part of either test. A fifth review in a separate session, of these parts and of the arguments added after the first test, found no mathematical error. After the second test a new instance of the same Claude model, which was asked to work only from the paper (without the author's name and this statement) and the programs, examined the whole paper. It found no error in the theorems. It found an incorrect remark about which program prints a column of Table \ref{tab} and four missing reasons (among them the invariance of $T$ under reflections, and why the solution of the differential equation cannot leave $\mathcal G$); these and several remarks on wording have been taken into account. Another new instance examined the changed passages in the same way. It found no error in the theorems, but one incorrect sentence on the numerical gaps and some missing reasons, in particular for the uniform error estimate in Section 4.1; these were corrected, and the corrections have not been reviewed separately. The author has not checked the proofs, the programs or the text of this version. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{Bogdan} P. Bogdan, On fourteen problems in the theory of composites, preprint, \href{https://arxiv.org/abs/2611.29402v3}{arXiv:2611.29402v3} (2026).
+\bibitem{Milton} G. W. Milton, Some open problems in the theory of composites, preprint, \href{https://arxiv.org/abs/2008.03394}{arXiv:2008.03394} (2020).
+\bibitem{PC} Physics Commons, Problem PC-91524, What are the sharp shear bounds at fixed bulk modulus for isotropic polycrystals in three dimensions?, \url{https://openrsi.foundation/openrsi-physics/commons/p/PC-091524/}.
+\bibitem{Titov} D. Titov, Intrinsic moment inequalities for both shear endpoints and the exact cubic Voigt endpoint, submission to Physics Commons, under review (2026), \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/15536}.
+\bibitem{ZC} N. A. Zemlyakov, A. I. Chugunov, Constraining shear modulus of polycrystalline neutron star crust: Hashin--Shtrikman variational approach, preprint, \href{https://arxiv.org/abs/2507.12266}{arXiv:2507.12266} (2025).
+\end{thebibliography}
+\end{document}

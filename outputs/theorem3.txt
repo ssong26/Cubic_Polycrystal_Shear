@@ -1,0 +1,10 @@
+0 4*(4*r + 17)/(35*(r + 2))
+1 (7*r + 26)/(14*(r + 2))
+2 (4*r + 11)/(7*(r + 2))
+3 1/2
+4 0
+weights as in the paper: True
+w2-w0, w2-w1, w2-w3 = [(4*r - 13)/(35*(r + 2)), (r - 4)/(14*(r + 2)), (r + 8)/(14*(r + 2))]
+|H|^2 = 6/5  lambda = -11/24
+H-RH has loss factor w2: True
+ALL EXACT CHECKS PASSED
